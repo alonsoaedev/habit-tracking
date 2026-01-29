@@ -11,6 +11,10 @@ struct ContentView: View {
     @State private var activities = Activities()
     @State private var showAddActivitySheet: Bool = false
     
+    func deleteActivities(at offsets: IndexSet) {
+        activities.activities.remove(atOffsets: offsets)
+    }
+    
     var body: some View {
         NavigationStack {
             Group {
@@ -29,6 +33,7 @@ struct ContentView: View {
                                 }
                             }
                         }
+                        .onDelete(perform: deleteActivities)
                     }
                 }
             }

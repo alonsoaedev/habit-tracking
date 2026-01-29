@@ -11,6 +11,7 @@ struct Activity: Identifiable {
     var id = UUID()
     var name: String
     var description: String
+    var count: Int = 0
 }
 
 @Observable

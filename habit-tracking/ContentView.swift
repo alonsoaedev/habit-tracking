@@ -15,15 +15,18 @@ struct ContentView: View {
         NavigationStack {
             Group {
                 if activities.activities.isEmpty {
-                    Text("No hay actividades por rastrear.")
+                    Text("No activities to track")
                 } else {
                     List {
-                        ForEach(activities.activities) { activity in
-                            NavigationLink(activity.name) {
-                                VStack {
-                                    Text(activity.description)
+                        ForEach($activities.activities) { $activity in
+                            NavigationLink {
+                                ActivityDetailView(activity: $activity)
+                            } label: {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(activity.name)
+                                    Text("\(activity.count)")
+                                        .foregroundStyle(activity.count > 0 ? .green : .gray)
                                 }
-                                .navigationTitle(activity.name)
                             }
                         }
                     }

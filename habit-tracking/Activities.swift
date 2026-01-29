@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Activity: Identifiable {
+struct Activity: Identifiable, Codable {
     var id = UUID()
     var name: String
     var description: String
@@ -16,5 +16,22 @@ struct Activity: Identifiable {
 
 @Observable
 class Activities {
-    var activities: [Activity] = []
+    var activities: [Activity] = [] {
+        didSet {
+            if let activitiesEncoded = try? JSONEncoder().encode(activities) {
+                UserDefaults.standard.set(activitiesEncoded, forKey: "habit_tracking__activities")
+            }
+        }
+    }
+    
+    init() {
+        if let activitiesData = UserDefaults.standard.data(forKey: "habit_tracking__activities") {
+            if let activitiesDecoded = try? JSONDecoder().decode([Activity].self, from: activitiesData) {
+                activities = activitiesDecoded
+                return
+            }
+        }
+        
+        activities = []
+    }
 }
